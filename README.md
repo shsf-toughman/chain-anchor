@@ -73,11 +73,13 @@ pip install opentimestamps-client
 
 ### 第一步：验证 OTS 证明
 
+OTS 证明锚定的是对应日期 `anchors/YYYY/MM/DD.json` 文件内容的 SHA-256 哈希。由于证明文件位于 `proofs/` 目录，验证时通过 `-f` 指定对应的 JSON 文件：
+
 ```bash
-ots verify proofs/2026/02/16.json.ots
+ots verify -f anchors/2026/02/16.json proofs/2026/02/16.json.ots
 ```
 
-确认 blockHash 在某个 Bitcoin 区块之前已被提交。
+确认该锚定记录（含 `blockHash`）在某个 Bitcoin 区块之前已被提交。
 
 ### 第二步：比对 blockHash
 
